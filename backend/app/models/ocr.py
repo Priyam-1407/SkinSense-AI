@@ -16,5 +16,19 @@ class OCRTextProcessingResult(BaseModel):
     )
     ingredients: list[str] = Field(
         default_factory=list,
-        description="Extracted ingredient names in their original order and casing.",
+        description="Extracted verified main ingredient names in their original order and casing.",
+    )
+    labeled_ingredients: dict[str, list[str]] = Field(
+        default_factory=dict,
+        description=(
+            "Ingredient items grouped under detected sub-labels "
+            "(for example, {'May Contain': ['CI 77891', 'CI 77491']})."
+        ),
+    )
+    malformed_candidates: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Candidates excluded from verified ingredients due to structural OCR "
+            "issues such as unmatched parentheses."
+        ),
     )
